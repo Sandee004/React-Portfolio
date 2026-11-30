@@ -108,6 +108,119 @@ export function PaperProjects() {
       },
     },
     {
+      title: "Kredo",
+      category: "Pre-Accounting Engine",
+      tapeVariant: "charcoal",
+      rotation: 1.1,
+      tapeAngle: -1.8,
+      description:
+        "A privacy-first, local AI pre-accounting engine for Nigerian bank statements. Ingests messy PDF and Excel exports, validates running balance math row-by-row, and auto-classifies transactions using deterministic rules and an offline language model before exporting to Zoho Books or Xero.",
+      tech: [
+        "FastAPI",
+        "React",
+        "Ollama",
+        "Qwen 2.5",
+        "SQLite",
+        "TailwindCSS",
+      ],
+      image: "/kredo-logo.png",
+      githubLink: "https://github.com/Sandee004/lbridge",
+      caseStudy: {
+        overview:
+          "Kredo is an offline, privacy-first pre-accounting engine designed to parse messy Nigerian bank statements, verify running balance math, and auto-classify transactions across standard Chart of Accounts elements. By pairing deterministic regex rules with a quantized Small Language Model (Qwen 2.5 Coder via Ollama) and strict accounting guardrails, it produces verified ledgers ready for instant import into Zoho Books, QuickBooks, or Xero without sensitive financial data ever leaving the local machine.",
+        why: "Importing bank statements into accounting software routinely dumps hundreds of rows into an 'Uncategorized' pile, forcing accountants to manually identify messy narrations like POS transfers and stamp duties. At the same time, sending financial statements with payroll, balances, and customer identities to third-party cloud AI APIs violates NDPR and enterprise NDAs. Kredo solves both by running a verified classification pipeline 100% locally.",
+        flowTitle: "How raw statements become clean accounting ledgers",
+        flow: [
+          {
+            title: "Upload and parse",
+            detail:
+              "The user drops digital bank PDFs (such as Access Bank), Excel sheets, or CSVs. The parser extracts transaction dates, narrations, debits, credits, and reported balances.",
+          },
+          {
+            title: "Verify running balance arithmetic",
+            detail:
+              "An arithmetic validator tests Opening + Credits - Debits == Closing row-by-row, instantly highlighting missing pages, clipped rows, or calculation discrepancies.",
+          },
+          {
+            title: "Deduplicate with SHA-256",
+            detail:
+              "Each transaction is fingerprinted by date, amount, normalized narration, and balance to prevent duplicate entries when uploading overlapping statement cycles.",
+          },
+          {
+            title: "Tier-1 deterministic rule matching",
+            detail:
+              "Known counterparties and recurring patterns (utilities, telecoms, bank fees, tax withholding) are matched against stored rules in 0ms with zero AI compute.",
+          },
+          {
+            title: "Tier-2 local SLM inference",
+            detail:
+              "Ambiguous counterparties pass to a local Qwen 2.5 model via Ollama, using schema-constrained JSON decoding to guarantee structured category, confidence, and reasoning.",
+          },
+          {
+            title: "Directional guardrail audit",
+            detail:
+              "Deterministic accounting checks enforce financial rules (e.g. income cannot be a debit; expenses cannot be a credit). Any contradiction is demoted to the review queue.",
+          },
+          {
+            title: "Export verified books",
+            detail:
+              "Reconciled ledgers are exported as flat register CSVs, balanced double-entry manual journals, or multi-sheet Excel audit workbooks with dynamic SUMIFS formulas.",
+          },
+        ],
+        diagram: [
+          "  React 19 Frontend (Vite + TailwindCSS)",
+          "  Statement Ingestion ── Math Verification Badges ── Review Queue ── 1-Click Export",
+          "                                │",
+          "                                │  REST / HttpOnly Cookie",
+          "                                ▼",
+          "  FastAPI Pre-Accounting Pipeline",
+          "    ├─ PDF & Excel Parser  (pdfplumber / openpyxl)",
+          "    ├─ Arithmetic Verifier (Opening + Credits - Debits == Closing)",
+          "    ├─ Deduplication Engine (SHA-256 Row Fingerprints)",
+          "    ├─ Tier 1: Deterministic Rules Engine (0ms Regex Matching)",
+          "    ├─ Tier 2: Local SLM (Ollama / Qwen 2.5 Coder via Constrained JSON Schema)",
+          "    └─ Direction-Aware Accounting Guardrails",
+          "                                │",
+          "                                ▼",
+          "  Local SQLite Database & Exporter",
+          "    ├─ Continuous Learning: Human Overrides ──► Learned Rules",
+          "    └─ Clean Register CSV  │  Double-Entry Journals  │  Excel Audit (.xlsx)",
+        ].join("\n"),
+        decisions: [
+          {
+            title: "100% offline Small Language Model over cloud APIs",
+            detail:
+              "Bank statements contain sensitive corporate payroll, account numbers, and customer counterparty records. Piping raw banking records to cloud LLMs violates data sovereignty and NDPR compliance. Running a quantized 1.5B parameter model locally via Ollama keeps all data strictly on-device with zero API latency or token costs.",
+          },
+          {
+            title: "A two-tier classification funnel for speed",
+            detail:
+              "Running language models across thousands of rows is computationally expensive and slow. Kredo filters statements through regex rules first, classifying common merchants and statutory fees in 0ms. Only unresolved rows fall through to the local SLM, achieving high throughput while saving CPU and battery.",
+          },
+          {
+            title: "Schema-constrained JSON decoding",
+            detail:
+              "Small language models can drift or emit conversational noise. Ollama's schema-constrained grammar enforcement restricts the model's output token-by-token to valid JSON matching our exact schema: category enum, numeric confidence, and rationale string.",
+          },
+          {
+            title: "Mathematical verification before classification",
+            detail:
+              "Standard accounting software imports corrupted statements without warning. Kredo checks the running balance math row-by-row before categorizing anything. If a page was omitted from a scan or an export dropped a line, the user is alerted to the exact row immediately.",
+          },
+          {
+            title: "Direction-aware guardrails for 0.0% auto-accept errors",
+            detail:
+              "Financial categorization is constrained by accounting rules: a credit card outflow cannot be revenue, and a client retainer deposit cannot be an expense. A deterministic sanity check verifies classification direction before accepting, achieving 0.0% auto-accept errors in benchmark evaluations.",
+          },
+          {
+            title: "Continuous few-shot learning from human review",
+            detail:
+              "When an accountant manually resolves an ambiguous row in the Review Queue, the decision is stored in SQLite. Future local SLM inferences inject these past human resolutions into the prompt context as few-shot examples, making the engine smarter with every statement processed.",
+          },
+        ],
+      },
+    },
+    {
       title: "EventDek",
       category: "Event Discovery Webapp",
       tapeVariant: "mint",
@@ -378,84 +491,84 @@ export function PaperProjects() {
         ],
       },
     },
-    {
-      title: "DCraftHouse",
-      category: "Online shop",
-      tapeVariant: "pink",
-      rotation: -0.8,
-      tapeAngle: 1.5,
-      description:
-        "An online shop with a website, a mobile app and an admin panel for managing products. Shoppers can browse and fill a cart without an account, and only sign in at checkout.",
-      tech: ["FastAPI", "React Native", "Cloudinary", "Paystack"],
-      image: "/dcrafthouse.jpg",
-      liveLink: "https://github.com/Sandee004/DCraft-UserView",
-      githubLink: "https://github.com/Sandee004/DCraft-UserView",
-      caseStudy: {
-        overview:
-          "DCraftHouse is a shopping app where people can browse the whole catalogue before they ever create an account. Sign-in only appears when they are ready to buy. It comes with a web storefront, a companion mobile app and an admin panel for managing the shop.",
-        why: "The goal was minimal signup friction: keep the account step for the moment someone is ready to buy, not the moment they arrive.",
-        flowTitle: "From browsing to a paid order",
-        flow: [
-          {
-            title: "Browse freely",
-            detail:
-              "Product images, descriptions and prices are open to everyone, with no account needed.",
-          },
-          {
-            title: "Build a cart",
-            detail:
-              "Add items, change quantities or remove them. The cart responds instantly.",
-          },
-          {
-            title: "Check availability",
-            detail:
-              "Checkout only goes ahead if each product is still available.",
-          },
-          {
-            title: "Sign in at the last step",
-            detail:
-              "New and returning customers sign up or sign in only once they choose to check out.",
-          },
-          {
-            title: "Pay with Paystack",
-            detail:
-              "Payment runs through Paystack, so card details never touch the app’s own servers.",
-          },
-          {
-            title: "Come back to it",
-            detail:
-              "A profile screen keeps personal details and order history in one place.",
-          },
-        ],
-        decisions: [
-          {
-            title: "The account wall sits at the end",
-            detail:
-              "Nothing before checkout requires an account. Guests can look around, fill a cart and only meet sign-in at the moment it is actually needed.",
-          },
-          {
-            title: "Availability is verified at checkout",
-            detail:
-              "A product can sell out while someone is still browsing. Checking at checkout means a customer does not pay for something that is gone.",
-          },
-          {
-            title: "Optimistic cart updates",
-            detail:
-              "The cart updates on screen immediately and reconciles with the server afterwards, so adding and removing items never feels like waiting.",
-          },
-          {
-            title: "Payments handled by Paystack",
-            detail:
-              "Using a hosted payment gateway keeps sensitive card handling out of the app and gives customers a payment flow they already recognise.",
-          },
-          {
-            title: "A separate admin panel",
-            detail:
-              "The shop owner manages the catalogue from an admin panel, with product images handled through Cloudinary.",
-          },
-        ],
-      },
-    },
+    // {
+    //   title: "DCraftHouse",
+    //   category: "Online shop",
+    //   tapeVariant: "pink",
+    //   rotation: -0.8,
+    //   tapeAngle: 1.5,
+    //   description:
+    //     "An online shop with a website, a mobile app and an admin panel for managing products. Shoppers can browse and fill a cart without an account, and only sign in at checkout.",
+    //   tech: ["FastAPI", "React Native", "Cloudinary", "Paystack"],
+    //   image: "/dcrafthouse.jpg",
+    //   liveLink: "https://github.com/Sandee004/DCraft-UserView",
+    //   githubLink: "https://github.com/Sandee004/DCraft-UserView",
+    //   caseStudy: {
+    //     overview:
+    //       "DCraftHouse is a shopping app where people can browse the whole catalogue before they ever create an account. Sign-in only appears when they are ready to buy. It comes with a web storefront, a companion mobile app and an admin panel for managing the shop.",
+    //     why: "The goal was minimal signup friction: keep the account step for the moment someone is ready to buy, not the moment they arrive.",
+    //     flowTitle: "From browsing to a paid order",
+    //     flow: [
+    //       {
+    //         title: "Browse freely",
+    //         detail:
+    //           "Product images, descriptions and prices are open to everyone, with no account needed.",
+    //       },
+    //       {
+    //         title: "Build a cart",
+    //         detail:
+    //           "Add items, change quantities or remove them. The cart responds instantly.",
+    //       },
+    //       {
+    //         title: "Check availability",
+    //         detail:
+    //           "Checkout only goes ahead if each product is still available.",
+    //       },
+    //       {
+    //         title: "Sign in at the last step",
+    //         detail:
+    //           "New and returning customers sign up or sign in only once they choose to check out.",
+    //       },
+    //       {
+    //         title: "Pay with Paystack",
+    //         detail:
+    //           "Payment runs through Paystack, so card details never touch the app’s own servers.",
+    //       },
+    //       {
+    //         title: "Come back to it",
+    //         detail:
+    //           "A profile screen keeps personal details and order history in one place.",
+    //       },
+    //     ],
+    //     decisions: [
+    //       {
+    //         title: "The account wall sits at the end",
+    //         detail:
+    //           "Nothing before checkout requires an account. Guests can look around, fill a cart and only meet sign-in at the moment it is actually needed.",
+    //       },
+    //       {
+    //         title: "Availability is verified at checkout",
+    //         detail:
+    //           "A product can sell out while someone is still browsing. Checking at checkout means a customer does not pay for something that is gone.",
+    //       },
+    //       {
+    //         title: "Optimistic cart updates",
+    //         detail:
+    //           "The cart updates on screen immediately and reconciles with the server afterwards, so adding and removing items never feels like waiting.",
+    //       },
+    //       {
+    //         title: "Payments handled by Paystack",
+    //         detail:
+    //           "Using a hosted payment gateway keeps sensitive card handling out of the app and gives customers a payment flow they already recognise.",
+    //       },
+    //       {
+    //         title: "A separate admin panel",
+    //         detail:
+    //           "The shop owner manages the catalogue from an admin panel, with product images handled through Cloudinary.",
+    //       },
+    //     ],
+    //   },
+    // },
     {
       title: "Ignite",
       category: "Developer tool",
@@ -553,7 +666,7 @@ export function PaperProjects() {
               Featured Projects
             </h2>
             <p className="text-stone-600 text-sm sm:text-base mt-2">
-              Cross-platform mobile apps, event discovery feeds, and developer tooling.
+              Cross-platform mobile apps, offline AI engines, and developer tooling.
             </p>
           </div>
 
@@ -704,6 +817,16 @@ export function PaperProjects() {
                         onClick={(e) => e.stopPropagation()}
                       >
                         Live Demo <ExternalLink size={13} />
+                      </a>
+                    ) : project.githubLink ? (
+                      <a
+                        href={project.githubLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-900 hover:text-emerald-700 transition-colors"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Source Code <ExternalLink size={13} />
                       </a>
                     ) : null}
                   </div>
