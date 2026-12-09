@@ -65,7 +65,7 @@ export function About() {
             </div>
             {/* Resume Button */}
             <a
-              href="https://drive.google.com/file/d/1MA_GK7ZR6Jlk1761X8Fx-Z7F-gTWbW3S/view?usp=sharing"
+              href="https://drive.google.com/file/d/1ukMD8u7zNqJRhpzv2Q28xQ5xcOIJgdrv/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gray-900 dark:bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-all shadow-md hover:shadow-emerald-500/20 hover:-translate-y-0.5"

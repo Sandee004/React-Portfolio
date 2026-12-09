@@ -112,7 +112,7 @@ export function PaperAbout() {
             </a>
 
             <a
-              href="https://drive.google.com/file/d/1MA_GK7ZR6Jlk1761X8Fx-Z7F-gTWbW3S/view?usp=sharing"
+              href="https://drive.google.com/file/d/1ukMD8u7zNqJRhpzv2Q28xQ5xcOIJgdrv/view?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 rounded-full bg-white border border-stone-200 text-stone-800 text-xs sm:text-sm font-semibold hover:bg-stone-50 hover:border-stone-300 transition-all shadow-xs flex items-center gap-2"
